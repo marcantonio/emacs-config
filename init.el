@@ -36,7 +36,7 @@
 (show-paren-mode t)
 (put 'upcase-region 'disabled nil)
 (put 'downcase-region 'disabled nil)
-(set-face-attribute 'default nil :height 140)
+(set-face-attribute 'default nil :height 110)
 (setq visible-bell t)
 (global-set-key (kbd "M-r") 'mas/reload-config)
 (setq inhibit-compacting-font-caches t)
@@ -54,6 +54,9 @@
 ;; ispell
 (setq ispell-program-name "/usr/bin/ispell")
 (setq ispell-dictionary "american")
+
+;; ediff no frame
+(setq ediff-window-setup-function 'ediff-setup-windows-plain)
 
 ;; balance pairs
 (electric-pair-mode t)
@@ -98,7 +101,14 @@
 (use-package nerd-icons
   :ensure
   :defer t
-  :if (display-graphic-p))
+  :if (display-graphic-p)
+  :config
+  (set-fontset-font
+   "fontset-default"
+   '(#xF0000 . #xFFFFD)
+   (font-spec :family "JetBrainsMono Nerd Font")
+   nil
+   'prepend))
 
 ;; modeline candy
 (use-package doom-modeline

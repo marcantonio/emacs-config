@@ -36,12 +36,6 @@
   (add-to-list 'purpose-user-mode-purposes `(,mode . main))
   (purpose-compile-user-configuration))
 
-;; code formatting for typescript, python, and go
-(use-package apheleia
-  :ensure
-  :config
-  (apheleia-global-mode))
-
 ;; still not sure about this
 (use-package projectile
   :ensure

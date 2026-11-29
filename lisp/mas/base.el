@@ -59,6 +59,7 @@
   (lsp-deferred))
 
 ;; load this early so the hooks below work right
+;; I had to run mhtml-mode kick kickstart html-ts-mode once
 (use-package treesit-auto
   :ensure
   :custom
