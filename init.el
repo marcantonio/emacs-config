@@ -164,12 +164,20 @@
               (magit-display-buffer-traditional buffer)
             (magit-display-buffer-fullframe-status-v1 buffer)))))
 
-;; markdown-mode
-(use-package markdown-mode
-  :ensure
-  :defer t
+;; live markdown
+(use-package markdown-ts-mode
+  :ensure nil
+  :mode ("\\.md\\'"))
+(use-package mathjax
+  :ensure t
+  :defer t)
+(use-package markdown-ts-appear
+  :ensure t
+  :pin nongnu
   :custom
-  (auto-mode-alist (cons '("\\.md" . gfm-mode) auto-mode-alist)))
+  (markdown-ts-appear-enable-math-preview t)
+  :hook
+  (markdown-ts-mode . markdown-ts-appear-mode))
 
 ;; json-mode
 (use-package json-mode
@@ -184,24 +192,6 @@
   :ensure
   :config
   (which-key-mode))
-
-(use-package gptel
-  :ensure
-  :bind (("C-c d g" . gptel)
-         ("C-c d s" . gptel-send)
-         ("C-c d r" . gptel-rewrite)
-         ("C-c d m" . gptel-menu)
-         ("C-c d a" . gptel-add))
-  :config
-  (add-hook 'gptel-mode-hook
-            (lambda ()
-              (local-set-key (kbd "C-<return>") 'gptel-send)))
-  (gptel-make-gh-copilot "Copilot")
-  (setq gptel-model 'claude-3.7-sonnet
-        gptel-backend (gptel-make-gh-copilot "Copilot")
-        gptel-stream t)
-  (setf (alist-get 'default gptel-directives)
-        "You are a large language model living in Emacs, an expert programmer, and a helpful assistant. Respond concisely."))
 
 ;; load special configs
 (load-file (expand-file-name "lisp/decorations.el" user-emacs-directory))
