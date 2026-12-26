@@ -176,6 +176,8 @@
   :pin nongnu
   :custom
   (markdown-ts-appear-enable-math-preview t)
+  (markdown-ts-appear-diagram-renderers
+   '(("mermaid" . markdown-ts-appear-diagram-mmdc)))
   :hook
   (markdown-ts-mode . markdown-ts-appear-mode))
 
