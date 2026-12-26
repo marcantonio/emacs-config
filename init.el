@@ -176,6 +176,7 @@
   :pin nongnu
   :custom
   (markdown-ts-appear-enable-math-preview t)
+  ;; pacman -S mermaid-cli
   (markdown-ts-appear-diagram-renderers
    '(("mermaid" . markdown-ts-appear-diagram-mmdc)))
   :hook
